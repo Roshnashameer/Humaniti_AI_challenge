@@ -1,0 +1,5 @@
+gradio
+faster-whisper
+opencv-python-headless
+librosa
+numpy
