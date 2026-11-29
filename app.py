@@ -99,7 +99,9 @@ def video_features(path, every=10):
         print("Face detection unavailable:", e, "| cv2 file:", getattr(cv2, "__file__", "?"), flush=True)
         face_cc = None
     orb = cv2.ORB_create(500); bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
-    ref = cv2.imread(BG_REF, 0)
+    ref = cv2.imread(BG_REF, 0) if os.path.exists(BG_REF) else None
+    if ref is None and os.path.exists(BG_REF):
+        print(f"Warning: Could not read background reference image at {BG_REF}", flush=True)
     rk = orb.detectAndCompute(ref, None) if ref is not None else None
     faces = dark = off = bg = tot = 0; bright = []; off_times = []
     for i in range(0, n, int(fps * every)):

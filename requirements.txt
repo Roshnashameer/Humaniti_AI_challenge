@@ -1,6 +1,6 @@
 gradio>=4.0.0
 faster-whisper
-opencv-python-headless
+opencv-contrib-python-headless
 librosa
 numpy
 imageio-ffmpeg
