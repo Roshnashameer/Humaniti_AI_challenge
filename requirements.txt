@@ -1,5 +1,7 @@
-gradio
+gradio>=4.0.0
 faster-whisper
 opencv-python-headless
 librosa
 numpy
+imageio-ffmpeg
+soundfile

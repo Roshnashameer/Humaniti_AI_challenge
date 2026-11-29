@@ -1,28 +1,91 @@
+---
+title: 8x8 Class Quality Assessor
+emoji: 🎓
+colorFrom: blue
+colorTo: green
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app.py
+pinned: false
+license: mit
+---
+
 # 8x8 Class Quality Assessor
 
-Classifies a class recording as Poor / Average / Good / Excellent and explains why, using the
-criteria 8x8 supervisors actually use (background, rapport, one-to-one questions, homework,
-intro/conclusion, new-joiner intro, energy, camera/face/lighting).
+An AI-powered tool that analyzes teaching class recordings to provide quality feedback. Classifies recordings as **Poor / Average / Good / Excellent** using criteria that 8x8 supervisors actually use.
 
-## Run
-    sudo apt install ffmpeg
-    pip install -r requirements.txt
-    # optional: put a screenshot of the official 8x8 background at assets/bg.png
-    python app.py
+## Features
+
+The assessor evaluates multiple quality dimensions:
+
+- ✅ **Homework assignment** - Was homework given?
+- ✅ **Rapport building** - Greeting at start
+- ✅ **Class conclusion** - Proper closing/recap
+- ✅ **New joiner intro** - Welcoming new students
+- ✅ **One-to-one engagement** - Individual student questions
+- ✅ **Encouraging tone** - Praise and positive reinforcement
+- ✅ **Energetic delivery** - Voice energy and pitch variation
+- ✅ **Camera visibility** - Face detection and camera-on time
+- ✅ **Lighting quality** - Proper brightness levels
+- ✅ **Professional background** - 8x8 background detection
+
+## How It Works
+
+Uses three signal groups:
+
+1. **Transcript analysis** (Faster Whisper) - greeting, homework, questions, praise, recap
+2. **Audio features** (librosa) - energy and pitch variation for vocal engagement
+3. **Video analysis** (OpenCV) - face visibility, camera-off detection, lighting, background matching
+
+Each metric maps to a weighted rubric score, producing a final grade with detailed evidence and timestamps.
+
+## Usage
+
+1. Upload a class recording (mp4, mov, mkv, webm)
+2. Select Whisper model:
+   - **tiny** = fastest (good for testing)
+   - **base** = balanced (recommended)
+   - **small** = most accurate (slower)
+3. Enable **quick mode** for long classes (analyzes first & last 10 minutes)
+4. Click **Assess** to get detailed feedback
 
 ## Privacy
-Everything is local (Whisper, OpenCV, librosa). No recording is sent to a third-party API.
-Do not commit recordings. For hosting, use a private Hugging Face Space / private VM and share access with the organiser only.
 
-## Approach (<300 words for submission)
-Supervisor feedback shows quality is judged on observable behaviours, not just speech. I extract
-three signal groups: transcript (greeting, homework, questions to named kids, praise, recap),
-audio (energy and pitch variation), video (face visibility, camera-off, lighting, background
-template match). Each maps to a weighted rubric score, then to a label. The report cites evidence
-with timestamps.
+✅ **Fully local processing** - recordings never leave this machine  
+✅ Uses Faster Whisper, OpenCV, and librosa  
+✅ No third-party API calls
+
+## Technical Approach
+
+Supervisor feedback shows quality is judged on observable behaviors, not just speech. The system:
+
+- Extracts transcript, audio, and video signals
+- Maps each to weighted rubric scores
+- Generates evidence-based reports with timestamps
 
 ## Limitations
-- Weights/thresholds are hand-set; calibrate against the labelled recordings (tune until the 9 known classes sort correctly).
-- Regex-based "individual question" and "new joiner" detection is crude; Whisper may mishear child speech/names.
-- Haar face detection struggles with side profiles/low light. "Face not clear" cases (e.g. B441) are only approximated.
-- Only 9 labelled examples, so no learned model: a rubric is more honest than overfitting.
+
+- Weights/thresholds are hand-set based on supervisor feedback patterns
+- Regex-based detection for individual questions and new joiners is heuristic
+- Face detection (Haar cascades) struggles with side profiles/low light
+- Designed for 8x8 teaching context - may need calibration for other settings
+
+## Run Locally
+
+```bash
+# Install ffmpeg
+sudo apt install ffmpeg  # Linux
+# brew install ffmpeg    # macOS
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Optional: add 8x8 background reference image at assets/bg.png
+
+# Run the app
+python app.py
+```
+
+---
+
+Built for the Humaniti AI Challenge

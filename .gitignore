@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Temporary uploads
+tmp_uploads/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model cache
+.cache/
+
+# Vercel (not used for HF Spaces)
+.vercel
+vercel.json
+.vercelignore
+render.yaml
