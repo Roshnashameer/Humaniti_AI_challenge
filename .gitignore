@@ -29,8 +29,7 @@ Thumbs.db
 # Model cache
 .cache/
 
-# Vercel (not used for HF Spaces)
+# Vercel (not used)
 .vercel
 vercel.json
 .vercelignore
-render.yaml

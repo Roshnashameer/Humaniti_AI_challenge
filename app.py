@@ -203,4 +203,5 @@ with gr.Blocks(title="8x8 Class Quality") as demo:
     btn.click(assess, [inp, model_dd, quick], [out, tr])
 
 if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
+    port = int(os.environ.get("PORT", 7860))
+    demo.launch(server_name="0.0.0.0", server_port=port, share=False)
